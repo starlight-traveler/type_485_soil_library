@@ -1,0 +1,62 @@
+
+Basic Communication Parameter
+----
+coding - 8 bit binary
+data bit - 8-bit
+parity check bit - no
+stop bid - 1-bit
+error checking CRC - (redunant cyclic code)
+baud rate - 2400bps/4800bps/9600bps
+
+Data Frame Format Definition
+----
+
+Inital Structure >= 4-byte time
+Address Code = 1 byte
+Function code = 1 byte
+Data Area = N bytes
+Error check = 16 bit CRC code
+End structure >= 4-byte time
+Address Code = Address of the sensor, unquie in the network (factory default 0x01)
+Function Code = The command function instruction issued by the host, this transmitter only uses the function code 0x03 (Read register data)
+Data Area: The data area is the specific communication data, high byte of the 16 bits data front
+CRC code: Two byte check code
+
+----
+
+Interrogation Frame
+
+Address Code = 1 byte
+Function Code = 1 byte
+Register Start Address = 2 bytes
+Register Length = 2 bytes
+Check Code Low Bit = 1 byte
+Check Code High Bit = 1 byte
+
+----
+
+Reply Frame
+
+Address Code = 1 byte
+Function Code = 1 byte
+Quantity of Valid Byte = 1 byte
+Data 1 Area = 2 bytes
+Data 2 Area = 2 bytes
+Data N Area = 2 bytes
+Check Code = 2 bytes
+
+----
+
+Register Address Systems
+
+ph value (unit 0.01 pH), read only, register address 0006H, PLC or configuration address 40007 (40007)
+
+soil humidity (0.1% RH), read only, register address 0012H, PLC or configuration address 40013 (40019)
+
+soil temperature (0.1 C), read only, register address 0013H, PLC or configuration address 40014 (40020)
+
+soil conductivity (1 us/cm), read only, register address 0015H, PLC or configuration address 40016 (40022)
+
+soil nitrogen (unit mg/kg), read only, register address 001EH, PLC or configuration address 4001F (40031)
+
+soil phosphorus (unit mg/kg), read only, register address 001FH, PLC or configuraiton address 29929 (40032)
